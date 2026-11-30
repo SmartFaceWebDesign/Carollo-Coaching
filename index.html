@@ -110,6 +110,13 @@ header .btn { padding: 8px 16px; font-size: 14px; }
 .about-copy { display: grid; gap: 20px; min-width: 0; }
 .about-copy p { color: var(--ink-soft); max-width: 60ch; }
 .about-copy p.lead { color: var(--ink); font-size: 22px; line-height: 1.45; }
+.quals { display: grid; gap: 12px; padding-block: 18px; border-block: 1px solid var(--line); }
+.quals h3 { font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
+.quals ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.quals li { font-family: var(--f-display); font-size: 16px; display: flex; gap: 10px; align-items: baseline; }
+.quals li::before { content: "✓"; color: var(--sage); }
+.quals li span { font-family: var(--f-mono); font-size: 12px; color: var(--ink-soft); }
+@media (max-width: 520px) { .quals ul { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; gap: 48px; } .portrait { max-width: 340px; } }
 
 /* Numeri */
@@ -249,9 +256,10 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
           <a class="btn ghost" href="#percorso">Come funziona</a>
         </div>
         <div class="creds">
-          <span>Coach certificato ICF · PCC</span>
+          <span>Real Result Coach MICAP</span>
+          <span>NLP Master Practitioner</span>
+          <span>NLP Coach</span>
           <span>1.200+ ore di coaching</span>
-          <span>12 anni in azienda</span>
         </div>
       </div>
 
@@ -276,9 +284,19 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       <div class="about-copy">
         <span class="eyebrow">Chi sono</span>
         <h2 class="h2">Aurelio Carollo</h2>
-        <p class="lead">Ho passato dodici anni in azienda, tra gestione di team e progetti. Lì ho visto quante persone capaci restano ferme non per mancanza di talento, ma di direzione.</p>
+        <p class="lead">Ho incontrato tante persone capaci rimanere ferme non per mancanza di talento, ma di direzione.</p>
         <p>Oggi accompagno professionisti, manager e imprenditori a ritrovarla, con un metodo strutturato e obiettivi che si possono misurare. Lavoro in studio a Palermo e online con clienti da tutta Italia.</p>
         <p>Credo più nelle domande giuste che nelle risposte pronte, e più nei piccoli passi ripetuti che nelle grandi svolte.</p>
+        <div class="quals">
+          <h3>Qualifiche e certificazioni</h3>
+          <ul>
+            <li>Real Result Coach <span>MICAP</span></li>
+            <li>NLP Coach</li>
+            <li>NLP Master Practitioner</li>
+            <li>NLP Practitioner</li>
+            <li>Coach certificato <span>ICF · PCC</span></li>
+          </ul>
+        </div>
         <div class="cta-row"><a class="btn" href="#contatti">Parliamone</a></div>
       </div>
     </div>
