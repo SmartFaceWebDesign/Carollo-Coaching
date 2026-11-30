@@ -100,6 +100,17 @@ header .btn { padding: 8px 16px; font-size: 14px; }
 @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .wheel-body { grid-template-columns: 1fr; } .wheel-card { padding: 18px; } }
 
+/* Chi sono */
+.about .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: center; }
+.portrait { margin: 0; position: relative; max-width: 420px; width: 100%; justify-self: center; }
+.portrait::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border-radius: 22px; background: conic-gradient(from 200deg, var(--accent) 0 37.5%, var(--sage) 0 62.5%, var(--line) 0); opacity: .9; }
+.portrait img { position: relative; display: block; width: 100%; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border-radius: 22px; background: var(--surface); }
+.portrait figcaption { position: relative; margin-top: 30px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.about-copy { display: grid; gap: 20px; min-width: 0; }
+.about-copy p { color: var(--ink-soft); max-width: 60ch; }
+.about-copy p.lead { color: var(--ink); font-size: 22px; line-height: 1.45; }
+@media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; gap: 48px; } .portrait { max-width: 340px; } }
+
 /* Numeri */
 .band { background: var(--band); color: var(--band-ink); }
 .band .eyebrow { color: var(--accent); }
@@ -198,6 +209,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   <div class="wrap">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Aurelio Carollo</a>
     <nav class="links" aria-label="Sezioni">
+      <a href="#chi-sono">Chi sono</a>
       <a href="#numeri">Risultati</a>
       <a href="#storie">Storie</a>
       <a href="#percorso">Percorso</a>
@@ -233,6 +245,23 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
           <div class="sliders" id="sliders"></div>
         </div>
         <p class="wheel-read" id="wheel-read" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="chi-sono">
+    <div class="wrap">
+      <figure class="portrait">
+        <img src="img/aurelio-carollo.jpg" width="900" height="1350" alt="Ritratto di Aurelio Carollo, life e business coach">
+        <figcaption>Aurelio Carollo · Palermo</figcaption>
+      </figure>
+      <div class="about-copy">
+        <span class="eyebrow">Chi sono</span>
+        <h2 class="h2">Aurelio Carollo</h2>
+        <p class="lead">Ho passato dodici anni in azienda, tra gestione di team e progetti. Lì ho visto quante persone capaci restano ferme non per mancanza di talento, ma di direzione.</p>
+        <p>Oggi accompagno professionisti, manager e imprenditori a ritrovarla, con un metodo strutturato e obiettivi che si possono misurare. Lavoro in studio a Palermo e online con clienti da tutta Italia.</p>
+        <p>Credo più nelle domande giuste che nelle risposte pronte, e più nei piccoli passi ripetuti che nelle grandi svolte.</p>
+        <div class="cta-row"><a class="btn" href="#contatti">Parliamone</a></div>
       </div>
     </div>
   </section>
