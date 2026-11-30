@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aurelio Carollo, life e business coach a Palermo e online: percorsi da 3 a 6 mesi con risultati misurati.">
+<title>Aurelio Carollo Coaching</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1F3F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12142A" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Tema: segue solo la modalità chiaro/scuro del dispositivo (prefers-color-scheme), su macOS, Windows, iOS, Android e Linux */
+/* Layout: colonna editoriale a 1120px; hero diviso testo / Ruota della vita interattiva; sezioni a fasce alterne */
+:root {
+  --paper: #F1F3F6;
+  --surface: #FFFFFF;
+  --ink: #1A1E3A;
+  --ink-soft: #4A5070;
+  --line: #D5D9E3;
+  --accent: #E0A82E;
+  --accent-ink: #1A1E3A;
+  --sage: #4F8A76;
+  --band: #1A1E3A;
+  --band-ink: #EEF0F7;
+  --band-soft: #A9AFCB;
+  --focus: #3B5BDB;
+  --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root, :root[data-theme] {
+    --paper: #12142A; --surface: #1B1E39; --ink: #ECEEF8; --ink-soft: #A6ABC8; --line: #2E3358;
+    --accent: #F0BA45; --accent-ink: #12142A; --sage: #6FB39B; --band: #0B0D1E; --band-ink: #ECEEF8; --band-soft: #9298BA; --focus: #8EA6FF;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 18px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.section { padding-block: 96px; }
+.eyebrow { font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+.h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; }
+.lede { color: var(--ink-soft); max-width: 60ch; }
+.sec-head { display: grid; gap: 14px; margin-bottom: 48px; }
+.note { font-family: var(--f-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: 0.04em; }
+
+/* Header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 20px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(var(--accent) 0 37.5%, var(--sage) 0 62.5%, var(--ink) 0); }
+nav.links { display: flex; gap: 22px; font-family: var(--f-display); font-size: 15px; }
+nav.links a { text-decoration: none; color: var(--ink-soft); }
+nav.links a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-display); font-weight: 600; font-size: 16px; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; cursor: pointer; transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.gold { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+header .btn { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 820px) { nav.links { display: none; } }
+
+/* Hero */
+.hero { padding-block: 72px 88px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(42px, 6.6vw, 82px); font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--sage); }
+.hero-copy { display: grid; gap: 26px; min-width: 0; }
+.hero-copy .lede { font-size: 20px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.creds { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--f-mono); font-size: 13px; color: var(--ink-soft); }
+.creds span::before { content: "✓ "; color: var(--sage); }
+
+.wheel-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: grid; gap: 18px; min-width: 0; }
+.wheel-card h2 { font-size: 22px; font-weight: 600; }
+.wheel-card p { font-size: 15px; color: var(--ink-soft); }
+.wheel-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+#wheel { width: 100%; max-width: 100%; height: auto; display: block; }
+.sliders { display: grid; gap: 7px; }
+.sl { display: grid; grid-template-columns: 1fr 26px; align-items: center; gap: 2px 8px; font-family: var(--f-display); font-size: 13px; }
+.sl label { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+.sl output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.sl input { grid-column: 1 / -1; width: 100%; accent-color: var(--sage); margin: 0; }
+.wheel-read { font-family: var(--f-display); font-size: 15px; border-top: 1px solid var(--line); padding-top: 14px; }
+.wheel-read strong { color: var(--sage); }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .wheel-body { grid-template-columns: 1fr; } .wheel-card { padding: 18px; } }
+
+/* Numeri */
+.band { background: var(--band); color: var(--band-ink); }
+.band .eyebrow { color: var(--accent); }
+.band .lede, .band .note { color: var(--band-soft); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: color-mix(in srgb, var(--band-ink) 18%, transparent); border-radius: var(--r); overflow: hidden; margin-bottom: 56px; }
+.stat { background: var(--band); padding: 28px 22px; display: grid; gap: 6px; }
+.stat b { font-family: var(--f-display); font-size: clamp(38px, 5vw, 56px); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
+.stat span { font-size: 15px; color: var(--band-soft); }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+.chart-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+.chart-wrap > div { min-width: 0; }
+.chart-wrap h3 { font-size: 28px; font-weight: 600; margin-bottom: 14px; }
+.legend { display: flex; gap: 18px; margin-top: 20px; font-family: var(--f-mono); font-size: 13px; color: var(--band-soft); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.chart-scroll { overflow-x: auto; }
+#dumbbell { width: 100%; min-width: 520px; height: auto; display: block; }
+@media (max-width: 860px) { .chart-wrap { grid-template-columns: 1fr; } }
+
+/* Storie */
+.stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.story { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; display: grid; grid-template-rows: auto 1fr auto; gap: 20px; }
+.story .tag { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sage); }
+.story blockquote { margin: 0; font-size: 18px; font-style: italic; }
+.story .result { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+.story .result b { font-family: var(--f-display); font-size: 34px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.story .result span { font-size: 14px; color: var(--ink-soft); line-height: 1.3; }
+.story .who { font-family: var(--f-display); font-size: 15px; }
+.story .who small { display: block; color: var(--ink-soft); font-size: 13px; }
+@media (max-width: 900px) { .stories { grid-template-columns: 1fr; } }
+
+/* Percorso */
+.path-sec { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: s; }
+.step { counter-increment: s; padding: 28px 26px 32px; border-top: 3px solid var(--line); display: grid; gap: 10px; align-content: start; position: relative; }
+.step::before { content: counter(s, decimal-leading-zero); font-family: var(--f-mono); font-size: 13px; color: var(--sage); }
+.step::after { content: ""; position: absolute; top: -3px; left: 0; width: 56px; height: 3px; background: var(--accent); }
+.step h3 { font-size: 23px; font-weight: 600; }
+.step p { font-size: 16px; color: var(--ink-soft); }
+.step .dur { font-family: var(--f-mono); font-size: 12px; color: var(--ink-soft); letter-spacing: 0.04em; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+.formats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 56px; }
+.format { border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: grid; gap: 10px; background: var(--paper); }
+.format h3 { font-size: 22px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.format h3 span { font-family: var(--f-mono); font-size: 14px; font-weight: 400; color: var(--sage); }
+.format ul { margin: 0; padding-left: 20px; font-size: 16px; color: var(--ink-soft); }
+@media (max-width: 700px) { .formats { grid-template-columns: 1fr; } }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; }
+.faq-grid > * { min-width: 0; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; font-family: var(--f-display); font-size: 20px; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font-size: 28px; font-weight: 400; color: var(--sage); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: 22px; color: var(--ink-soft); max-width: 62ch; }
+@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Contatti */
+.contact .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; }
+.contact .wrap > * { min-width: 0; }
+.contact-info { display: grid; gap: 22px; align-content: start; }
+.contact-info dl { display: grid; gap: 14px; margin: 0; }
+.contact-info dt { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--band-soft); }
+.contact-info dd { margin: 0; font-family: var(--f-display); font-size: 18px; user-select: all; }
+form.card { background: var(--surface); color: var(--ink); border-radius: 20px; padding: 32px; display: grid; gap: 18px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field label, fieldset legend { font-family: var(--f-display); font-size: 14px; font-weight: 600; }
+.field input, .field select, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; }
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--focus); }
+.field .err { font-family: var(--f-display); font-size: 13px; color: #C2410C; min-height: 0; }
+.field.bad input, .field.bad textarea, .field.bad select { border-color: #C2410C; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label { font-family: var(--f-display); font-size: 14px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; }
+.chips input:checked + label { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-soft); }
+.consent input { margin-top: 5px; accent-color: var(--sage); }
+.done { border: 1.5px solid var(--sage); border-radius: 12px; padding: 16px 18px; font-family: var(--f-display); font-size: 15px; background: color-mix(in srgb, var(--sage) 12%, transparent); }
+@media (max-width: 860px) { .contact .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } form.card { padding: 22px; } }
+
+footer { border-top: 1px solid color-mix(in srgb, var(--band-ink) 15%, transparent); }
+footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--f-mono); font-size: 13px; color: var(--band-soft); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Aurelio Carollo</a>
+    <nav class="links" aria-label="Sezioni">
+      <a href="#numeri">Risultati</a>
+      <a href="#storie">Storie</a>
+      <a href="#percorso">Percorso</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#contatti">Prenota una call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Life &amp; Business Coach · Palermo e online</span>
+        <h1>Meno rumore. Più direzione, <em>nella vita e nel lavoro.</em></h1>
+        <p class="lede">Accompagno professionisti, manager e imprenditori a chiarire cosa vogliono davvero, a decidere con lucidità e a trasformare gli obiettivi in abitudini concrete. Percorsi da 3 a 6 mesi, con misurazioni all'inizio e alla fine.</p>
+        <div class="cta-row">
+          <a class="btn gold" href="#contatti">Sessione conoscitiva gratuita</a>
+          <a class="btn ghost" href="#percorso">Come funziona</a>
+        </div>
+        <div class="creds">
+          <span>Coach certificato ICF · PCC</span>
+          <span>1.200+ ore di coaching</span>
+          <span>12 anni in azienda</span>
+        </div>
+      </div>
+
+      <div class="wheel-card" aria-labelledby="wheel-title">
+        <h2 id="wheel-title">La tua Ruota della vita</h2>
+        <p>Il primo strumento che usiamo insieme. Dai un voto da 1 a 10 a ogni area e guarda dove la ruota si sbilancia.</p>
+        <div class="wheel-body">
+          <svg id="wheel" viewBox="-130 -130 260 260" role="img" aria-label="Grafico radiale della Ruota della vita"></svg>
+          <div class="sliders" id="sliders"></div>
+        </div>
+        <p class="wheel-read" id="wheel-read" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band section" id="numeri">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Risultati misurati</span>
+        <h2 class="h2">I numeri del lavoro fatto insieme</h2>
+        <p class="lede">Ogni percorso inizia e finisce con la stessa valutazione. Così il cambiamento non resta una sensazione: si vede.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="240">240</b><span>clienti accompagnati dal 2017</span></div>
+        <div class="stat"><b data-count="94" data-suffix="%">94%</b><span>raggiunge l'obiettivo principale</span></div>
+        <div class="stat"><b data-count="4.9" data-dec="1">4.9</b><span>valutazione media su 5</span></div>
+        <div class="stat"><b data-count="68" data-suffix="%">68%</b><span>arriva tramite passaparola</span></div>
+      </div>
+      <div class="chart-wrap">
+        <div>
+          <h3>Prima e dopo il percorso</h3>
+          <p class="lede">Punteggio medio per area della Ruota della vita, misurato alla prima sessione e a fine percorso (scala 1–10).</p>
+          <div class="legend"><span><i style="background:var(--band-soft)"></i>Inizio</span><span><i style="background:var(--accent)"></i>Fine</span></div>
+        </div>
+        <div class="chart-scroll"><svg id="dumbbell" role="img" aria-label="Grafico prima e dopo per area"></svg></div>
+      </div>
+      <p class="note" style="margin-top:28px">Dati di esempio: sostituiscili con le tue rilevazioni reali.</p>
+    </div>
+  </section>
+
+  <section class="section" id="storie">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Storie di successo</span>
+        <h2 class="h2">Persone che hanno cambiato rotta</h2>
+        <p class="note">Testimonianze di esempio: sostituiscile con quelle dei tuoi clienti, con il loro consenso.</p>
+      </div>
+      <div class="stories">
+        <article class="story">
+          <span class="tag">Business · Transizione</span>
+          <blockquote>«Dopo dieci anni da dipendente avevo un'idea ma nessun piano. In quattro mesi ho validato l'offerta, trovato i primi clienti e lasciato il lavoro senza salti nel vuoto.»</blockquote>
+          <div>
+            <div class="result"><b>4 mesi</b><span>dall'idea al primo fatturato della nuova attività</span></div>
+            <p class="who" style="margin-top:14px">Luca B.<small>Consulente, ex project manager</small></p>
+          </div>
+        </article>
+        <article class="story">
+          <span class="tag">Leadership · Team</span>
+          <blockquote>«Ero diventata il collo di bottiglia del mio team. Abbiamo lavorato sulla delega e sui feedback difficili. Oggi il team decide da solo e io ho ripreso a pensare alla strategia.»</blockquote>
+          <div>
+            <div class="result"><b>−11 h</b><span>di riunioni a settimana nel suo calendario</span></div>
+            <p class="who" style="margin-top:14px">Francesca R.<small>Head of Marketing, azienda tech</small></p>
+          </div>
+        </article>
+        <article class="story">
+          <span class="tag">Vita · Equilibrio</span>
+          <blockquote>«Lavoravo sempre e non mi bastava mai. Con Aurelio ho capito cosa contava per me e ho messo confini chiari. Non ho perso clienti: ho perso solo il senso di colpa.»</blockquote>
+          <div>
+            <div class="result"><b>+4</b><span>punti nell'area Benessere della Ruota (da 3 a 7)</span></div>
+            <p class="who" style="margin-top:14px">Davide M.<small>Titolare di uno studio di architettura</small></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section path-sec" id="percorso">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Il percorso</span>
+        <h2 class="h2">Sei fasi, un obiettivo chiaro</h2>
+        <p class="lede">Ogni fase ha uno scopo preciso. Il ritmo si adatta a te, la struttura resta: è questo che rende i risultati misurabili.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><h3>Sessione conoscitiva</h3><p>Una call di 30 minuti per capire dove sei, cosa cerchi e se lavorare insieme ha senso. Gratuita e senza impegno.</p><span class="dur">30 min · online</span></li>
+        <li class="step"><h3>Fotografia di partenza</h3><p>Compiliamo la Ruota della vita e un questionario su valori e priorità. Diventa il punto zero con cui confrontarci alla fine.</p><span class="dur">Sessione 1 · 90 min</span></li>
+        <li class="step"><h3>Obiettivi SMART</h3><p>Scegliamo da uno a tre obiettivi specifici, misurabili e con una scadenza. Definiamo anche come capiremo di averli raggiunti.</p><span class="dur">Sessioni 2–3</span></li>
+        <li class="step"><h3>Piano d'azione</h3><p>Trasformiamo gli obiettivi in passi settimanali, individuiamo gli ostacoli prevedibili e le risorse che hai già.</p><span class="dur">Sessione 4</span></li>
+        <li class="step"><h3>Azione e accountability</h3><p>Sessioni ogni due settimane, con verifiche intermedie via messaggio. Qui avviene la maggior parte del cambiamento.</p><span class="dur">Sessioni 5–10</span></li>
+        <li class="step"><h3>Bilancio e autonomia</h3><p>Rifacciamo la Ruota, misuriamo i progressi e costruiamo un piano per continuare da solo. Una sessione di follow-up a 3 mesi è inclusa.</p><span class="dur">Sessioni finali + follow-up</span></li>
+      </ol>
+      <div class="formats">
+        <div class="format">
+          <h3>Life coaching <span>3 mesi · 6 sessioni</span></h3>
+          <ul><li>Equilibrio tra vita e lavoro, scelte personali, abitudini</li><li>Sessioni da 60 minuti, online o in studio</li><li>Esercizi tra una sessione e l'altra</li></ul>
+        </div>
+        <div class="format">
+          <h3>Business coaching <span>6 mesi · 12 sessioni</span></h3>
+          <ul><li>Leadership, avvio o crescita di un'attività, carriera</li><li>Sessioni da 75 minuti, con revisione dei KPI</li><li>Supporto via messaggio tra le sessioni</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="sec-head">
+        <span class="eyebrow">Domande frequenti</span>
+        <h2 class="h2">Prima di iniziare</h2>
+        <p class="lede">Non trovi la tua domanda? Scrivimi dal modulo qui sotto: rispondo entro due giorni lavorativi.</p>
+      </div>
+      <div class="faq">
+        <details open><summary>Che differenza c'è tra coaching e psicoterapia?</summary><p>La psicoterapia cura il disagio psicologico e lavora spesso sul passato. Il coaching parte da una situazione di sostanziale benessere e si concentra su obiettivi futuri e azioni concrete. Se durante il percorso emergono bisogni di tipo clinico, ti indirizzo a un professionista adatto.</p></details>
+        <details><summary>Quanto dura un percorso?</summary><p>Di solito da 3 a 6 mesi, con una sessione ogni due settimane. Lo definiamo insieme dopo la sessione conoscitiva, in base all'obiettivo. Non ci sono rinnovi automatici.</p></details>
+        <details><summary>Le sessioni sono online o in presenza?</summary><p>Entrambe. Ricevo in studio a Palermo e lavoro online con clienti da tutta Italia. Il formato online può essere una valida alternativa per risparmiare tempo negli spostamenti e organizzare sessioni di gruppo.</p></details>
+        <details><summary>Quanto costa?</summary><p>La sessione conoscitiva è gratuita. I percorsi hanno un prezzo a pacchetto, comunicato prima di iniziare e pagabile anche in rate mensili. Per il business coaching emetto fattura all'azienda.</p></details>
+        <details><summary>Cosa succede se non raggiungo l'obiettivo?</summary><p>A metà percorso facciamo una verifica formale. Se i progressi non ci sono, ne capiamo il motivo e ricalibriamo l'obiettivo o il metodo. Il coaching non garantisce risultati, ma li rende misurabili e quindi gestibili.</p></details>
+        <details><summary>Quello che dico resta riservato?</summary><p>Sì. Seguo il codice etico ICF: tutto ciò che emerge nelle sessioni è confidenziale. Nei percorsi pagati da un'azienda, concordiamo all'inizio quali informazioni condividere con chi li finanzia, di solito solo l'avanzamento generale.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band section contact" id="contatti">
+    <div class="wrap">
+      <div class="contact-info">
+        <span class="eyebrow">Contatti</span>
+        <h2 class="h2">Iniziamo da una conversazione</h2>
+        <p class="lede">Raccontami in poche righe dove sei e dove vorresti arrivare. Ti propongo un orario per la sessione conoscitiva gratuita.</p>
+        <dl>
+          <div><dt>Email</dt><dd>aurecaro92@gmail.com</dd></div>
+          <div><dt>Telefono</dt><dd>+39 328 814 9642</dd></div>
+          <div><dt>Studio</dt><dd>Via Esempio 12, Palermo</dd></div>
+        </dl>
+      </div>
+
+      <form class="card" id="contact-form" novalidate>
+        <div class="row2">
+          <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" name="name" autocomplete="name" placeholder="Es. Giulia Rossi" required><span class="err" id="e-name"></span></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="nome@esempio.it" required><span class="err" id="e-email"></span></div>
+        </div>
+        <fieldset>
+          <legend>Mi interessa</legend>
+          <div class="chips">
+            <input type="radio" name="topic" id="t-life" value="Life coaching" checked><label for="t-life">Life coaching</label>
+            <input type="radio" name="topic" id="t-biz" value="Business coaching"><label for="t-biz">Business coaching</label>
+            <input type="radio" name="topic" id="t-team" value="Percorso aziendale"><label for="t-team">Percorso per la mia azienda</label>
+            <input type="radio" name="topic" id="t-unsure" value="Non lo so ancora"><label for="t-unsure">Non lo so ancora</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-when">Preferenza per la sessione conoscitiva</label>
+          <select id="f-when" name="when">
+            <option>Mattina (9–12)</option>
+            <option>Pausa pranzo (12–14)</option>
+            <option>Pomeriggio (14–18)</option>
+            <option>Sera (18–20)</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Il tuo obiettivo, in poche righe</label><textarea id="f-msg" name="message" placeholder="Es. Vorrei capire se lasciare il mio lavoro per avviare un'attività in proprio." required></textarea><span class="err" id="e-msg"></span></div>
+        <label class="consent"><input type="checkbox" id="f-consent" required><span>Acconsento al trattamento dei dati personali per essere ricontattato/a, secondo l'informativa privacy.</span></label>
+        <span class="err" id="e-consent" style="font-family:var(--f-display);font-size:13px;color:#C2410C"></span>
+        <div><button class="btn gold" type="submit">Invia la richiesta</button></div>
+        <div class="done" id="done" hidden role="status"></div>
+      </form>
+    </div>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Aurelio Carollo Coaching · P.IVA 00000000000</span>
+        <span>Membro ICF Italia</span>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  const areas = [
+    ["Carriera", 6], ["Finanze", 5], ["Salute", 4], ["Relazioni", 7],
+    ["Famiglia", 8], ["Crescita", 5], ["Tempo libero", 3], ["Ambiente", 6]
+  ];
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+  // Ruota della vita
+  const svg = document.getElementById("wheel"), box = document.getElementById("sliders"), read = document.getElementById("wheel-read");
+  const R = 100, step = (Math.PI * 2) / areas.length;
+  const wedge = (i, r) => {
+    const a0 = i * step - Math.PI / 2, a1 = a0 + step;
+    return `M0 0 L${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 0 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)} Z`;
+  };
+  const grid = el("g", {});
+  for (let k = 2; k <= 10; k += 2) grid.appendChild(el("circle", { r: R * k / 10, fill: "none", stroke: "var(--line)", "stroke-width": 1 }));
+  areas.forEach((_, i) => { const a = i * step - Math.PI / 2; grid.appendChild(el("line", { x1: 0, y1: 0, x2: R * Math.cos(a), y2: R * Math.sin(a), stroke: "var(--line)" })); });
+  svg.appendChild(grid);
+  const wedges = areas.map((_, i) => { const p = el("path", { fill: i % 2 ? "var(--sage)" : "var(--accent)", "fill-opacity": 0.85, stroke: "var(--surface)", "stroke-width": 1.5 }); svg.appendChild(p); return p; });
+  areas.forEach(([name], i) => {
+    const a = i * step - Math.PI / 2 + step / 2;
+    const t = el("text", { x: 118 * Math.cos(a), y: 118 * Math.sin(a) + 3, "text-anchor": "middle", fill: "var(--ink-soft)", "font-size": 9, "font-family": "IBM Plex Mono, monospace" });
+    t.textContent = name.split(" ")[0]; svg.appendChild(t);
+  });
+  const draw = () => {
+    areas.forEach(([, v], i) => wedges[i].setAttribute("d", wedge(i, R * v / 10)));
+    const vals = areas.map(a => a[1]);
+    const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
+    const low = areas.reduce((m, a) => a[1] < m[1] ? a : m);
+    const spread = Math.max(...vals) - Math.min(...vals);
+    read.innerHTML = `Media <strong>${avg.toFixed(1).replace(".", ",")}</strong> su 10. ` +
+      (spread >= 4 ? `Area da cui partire: <strong>${low[0]}</strong>. Una ruota così sbilanciata gira a fatica.` :
+       `La ruota è abbastanza equilibrata: possiamo puntare su un obiettivo di crescita.`);
+  };
+  areas.forEach((a, i) => {
+    const id = "w-" + i, d = document.createElement("div"); d.className = "sl";
+    d.innerHTML = `<label for="${id}"><span>${a[0]}</span><output id="${id}-o">${a[1]}</output></label><input type="range" id="${id}" min="1" max="10" value="${a[1]}">`;
+    box.appendChild(d);
+    const inp = d.querySelector("input"), out = d.querySelector("output");
+    inp.addEventListener("input", () => { a[1] = +inp.value; out.textContent = inp.value; draw(); });
+  });
+  draw();
+
+  // Grafico prima / dopo
+  const before = [4.6, 4.9, 4.2, 5.8, 6.4, 4.4, 3.7, 5.5], after = [7.4, 6.6, 6.8, 7.5, 7.8, 7.9, 6.5, 7.1];
+  const W = 640, rowH = 40, top = 30, left = 112, right = 40, H = top + rowH * areas.length + 10;
+  const d = document.getElementById("dumbbell"); d.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const x = v => left + (v - 1) / 9 * (W - left - right);
+  for (let v = 1; v <= 10; v++) {
+    d.appendChild(el("line", { x1: x(v), x2: x(v), y1: top - 8, y2: H - 10, stroke: "var(--band-soft)", "stroke-opacity": v === 1 || v === 10 ? .35 : .12 }));
+    const t = el("text", { x: x(v), y: 14, "text-anchor": "middle", fill: "var(--band-soft)", "font-size": 12, "font-family": "IBM Plex Mono, monospace" }); t.textContent = v; d.appendChild(t);
+  }
+  areas.forEach(([name], i) => {
+    const y = top + rowH * i + rowH / 2, b = before[i], a = after[i];
+    const lab = el("text", { x: 0, y: y + 5, fill: "var(--band-ink)", "font-size": 15, "font-family": "Bricolage Grotesque, sans-serif" }); lab.textContent = name; d.appendChild(lab);
+    d.appendChild(el("line", { x1: x(b), x2: x(a), y1: y, y2: y, stroke: "var(--accent)", "stroke-opacity": .45, "stroke-width": 4, "stroke-linecap": "round" }));
+    d.appendChild(el("circle", { cx: x(b), cy: y, r: 7, fill: "var(--band-soft)" }));
+    d.appendChild(el("circle", { cx: x(a), cy: y, r: 8, fill: "var(--accent)" }));
+    const dv = el("text", { x: x(a) + 14, y: y + 5, fill: "var(--accent)", "font-size": 13, "font-family": "IBM Plex Mono, monospace" });
+    dv.textContent = "+" + (a - b).toFixed(1).replace(".", ","); d.appendChild(dv);
+  });
+
+  // Modulo di contatto
+  const f = document.getElementById("contact-form"), done = document.getElementById("done");
+  const set = (id, msg) => { const e = document.getElementById("e-" + id); e.textContent = msg; const fld = e.closest(".field"); if (fld) fld.classList.toggle("bad", !!msg); return !msg; };
+  f.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+    let ok = set("name", name.length < 2 ? "Inserisci nome e cognome." : "");
+    ok = set("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "" : "Controlla l'indirizzo email: sembra incompleto.") && ok;
+    ok = set("msg", msg.length < 10 ? "Scrivi almeno una frase sul tuo obiettivo." : "") && ok;
+    ok = set("consent", document.getElementById("f-consent").checked ? "" : "Serve il consenso per poterti ricontattare.") && ok;
+    if (!ok) { done.hidden = true; return; }
+    const topic = f.querySelector('input[name="topic"]:checked').value;
+    done.textContent = `Grazie ${name.split(" ")[0]}! Richiesta pronta: ${topic}, fascia ${f.when.value.toLowerCase()}. In questa anteprima il modulo non invia dati: sul sito pubblicato andrà collegato al tuo servizio email.`;
+    done.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
