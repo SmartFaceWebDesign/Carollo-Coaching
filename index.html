@@ -423,7 +423,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
             </div>
           </fieldset>
           <div class="field"><label for="f-msg">Il tuo obiettivo, in poche righe</label><textarea id="f-msg" name="message" maxlength="2000" placeholder="Es. Vorrei capire se lasciare il mio lavoro per avviare un'attività in proprio." required></textarea><span class="err" id="e-msg"></span></div>
-          <div class="hp" aria-hidden="true"><label for="f-website">Non compilare questo campo</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="hp" aria-hidden="true"><label for="f-website">Non compilare questo campo</label><input id="f-website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         </div>
 
         <div class="form-col">
@@ -440,7 +440,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
             <label class="consent"><input type="checkbox" id="f-consent" required><span>Acconsento al trattamento dei dati personali per essere ricontattato/a, secondo l'informativa privacy.</span></label>
             <span class="err" id="e-consent"></span>
           </div>
-          <button class="btn gold" type="submit">Prenota la sessione</button>
+          <button class="btn gold" type="submit" id="f-submit">Prenota la sessione</button>
         </div>
         <span class="err full" id="e-form" role="alert"></span>
         <div class="done full" id="done" hidden role="status"></div>
@@ -578,14 +578,16 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     return spammy(n) ? FAKE : "";
   };
 
-  // Modulo di contatto
+  // Modulo di contatto, inviato a Formspree
+  const FORMSPREE = "https://formspree.io/f/mbgovzqg";
   const f = $("contact-form"), done = $("done"), loadedAt = Date.now();
   function set(id, msg) { const e = $("e-" + id); e.textContent = msg; const fld = e.closest(".field"); if (fld) fld.classList.toggle("bad", !!msg); return !msg; }
   $("f-email").addEventListener("blur", e => { if (e.target.value.trim()) set("email", emailError(e.target.value.trim())); });
   $("f-phone").addEventListener("blur", e => { if (e.target.value.trim()) set("phone", phoneError(e.target.value.trim())); });
   renderTimes(0);
 
-  f.addEventListener("submit", ev => {
+  const btn = $("f-submit");
+  f.addEventListener("submit", async ev => {
     ev.preventDefault();
     done.hidden = true; set("form", "");
     const name = $("f-name").value.trim(), email = $("f-email").value.trim(), phone = $("f-phone").value.trim(), msg = $("f-msg").value.trim();
@@ -600,10 +602,31 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     ok = set("slot", chosenTime ? "" : "Scegli un giorno e un orario per la sessione conoscitiva.") && ok;
     ok = set("consent", $("f-consent").checked ? "" : "Serve il consenso per poterti ricontattare.") && ok;
     if (!ok) return;
-    try { localStorage.setItem("cc-last-submit", String(Date.now())); } catch (e) {}
     const topic = f.querySelector('input[name="topic"]:checked').value;
-    done.textContent = `Grazie ${name.split(" ")[0]}! Hai prenotato la sessione conoscitiva (${topic.toLowerCase()}) per ${fmtLong.format(chosenDay.date)} alle ${chosenTime}. Riceverai una conferma via email. In questa anteprima la prenotazione non viene ancora inviata: sul sito pubblicato andrà collegata a un calendario e al tuo servizio email.`;
-    done.hidden = false;
+    const when = `${fmtLong.format(chosenDay.date)}, ${chosenTime}–${endOf(chosenTime)}`;
+    btn.disabled = true; btn.textContent = "Invio in corso…";
+    try {
+      const res = await fetch(FORMSPREE, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `Nuova prenotazione: ${name} · ${when}`,
+          nome: name, email, telefono: phone, interesse: topic, sessione_conoscitiva: when, obiettivo: msg
+        })
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error((data.errors || []).map(x => x.message).join(" ") || `errore ${res.status}`);
+      }
+      try { localStorage.setItem("cc-last-submit", String(Date.now())); } catch (e) {}
+      done.textContent = `Grazie ${name.split(" ")[0]}! Richiesta inviata: sessione conoscitiva (${topic.toLowerCase()}) ${when}. Riceverai una conferma via email o telefono.`;
+      f.reset(); $("d-0").checked = true; renderTimes(0);
+      done.hidden = false;
+    } catch (err) {
+      set("form", `Invio non riuscito (${err instanceof TypeError ? "connessione non riuscita" : err.message}). Riprova tra poco o scrivi direttamente a aurecaro92@gmail.com.`);
+    } finally {
+      btn.disabled = false; btn.textContent = "Prenota la sessione";
+    }
   });
 })();
 </script>
