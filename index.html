@@ -27,6 +27,7 @@
   --band-ink: #EEF0F7;
   --band-soft: #A9AFCB;
   --focus: #3B5BDB;
+  --danger: #B93A0B;
   --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -36,7 +37,7 @@
 @media (prefers-color-scheme: dark) {
   :root, :root[data-theme] {
     --paper: #12142A; --surface: #1B1E39; --ink: #ECEEF8; --ink-soft: #A6ABC8; --line: #2E3358;
-    --accent: #F0BA45; --accent-ink: #12142A; --sage: #6FB39B; --band: #0B0D1E; --band-ink: #ECEEF8; --band-soft: #9298BA; --focus: #8EA6FF;
+    --accent: #F0BA45; --accent-ink: #12142A; --sage: #6FB39B; --band: #0B0D1E; --band-ink: #ECEEF8; --band-soft: #9298BA; --focus: #8EA6FF; --danger: #FF8E66;
     color-scheme: dark;
   }
 }
@@ -172,31 +173,48 @@ header .btn { padding: 8px 16px; font-size: 14px; }
 @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 16px; } }
 
 /* Contatti */
-.contact .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; }
-.contact .wrap > * { min-width: 0; }
-.contact-info { display: grid; gap: 22px; align-content: start; }
-.contact-info dl { display: grid; gap: 14px; margin: 0; }
+.contact-head { display: grid; gap: 14px; margin-bottom: 36px; }
+.contact-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0 0 40px; padding-block: 22px; border-block: 1px solid color-mix(in srgb, var(--band-ink) 18%, transparent); }
+.contact-info > div { min-width: 0; display: grid; gap: 4px; }
 .contact-info dt { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--band-soft); }
-.contact-info dd { margin: 0; font-family: var(--f-display); font-size: 18px; user-select: all; }
-form.card { background: var(--surface); color: var(--ink); border-radius: 20px; padding: 32px; display: grid; gap: 18px; }
+.contact-info dd { margin: 0; font-family: var(--f-display); font-size: 19px; user-select: all; overflow-wrap: anywhere; }
+form.card { background: var(--surface); color: var(--ink); border-radius: 20px; padding: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; }
+.form-col { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.form-col h3 { font-size: 22px; font-weight: 600; }
+.form-col .hint { font-size: 15px; color: var(--ink-soft); margin-top: -8px; }
+.form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; }
+.form-foot > div { display: grid; gap: 6px; flex: 1 1 320px; min-width: 0; }
+.full { grid-column: 1 / -1; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field { display: grid; gap: 6px; }
 .field label, fieldset legend { font-family: var(--f-display); font-size: 14px; font-weight: 600; }
-.field input, .field select, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; }
+fieldset legend { margin-bottom: 8px; padding: 0; }
+.field input, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; }
 .field textarea { min-height: 120px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--focus); }
-.field .err { font-family: var(--f-display); font-size: 13px; color: #C2410C; min-height: 0; }
-.field.bad input, .field.bad textarea, .field.bad select { border-color: #C2410C; }
-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--focus); }
+.err { font-family: var(--f-display); font-size: 13px; color: var(--danger); }
+.err:empty { display: none; }
+.field.bad input, .field.bad textarea { border-color: var(--danger); }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips input, .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .chips label { font-family: var(--f-display); font-size: 14px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; }
-.chips input:checked + label { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.chips input:checked + label, .pick input:checked + label { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chips input:focus-visible + label, .pick input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pick { display: grid; gap: 8px; }
+.days { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+.times { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.pick label { display: grid; place-items: center; gap: 2px; padding: 10px 6px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; font-family: var(--f-display); font-size: 15px; font-variant-numeric: tabular-nums; text-align: center; transition: border-color .15s; }
+.pick label:hover { border-color: var(--sage); }
+.pick label small { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.pick input:checked + label small { color: inherit; opacity: .75; }
+.slot-summary { font-family: var(--f-display); font-size: 15px; padding: 12px 14px; border-radius: 10px; background: var(--paper); border: 1px dashed var(--line); }
+.slot-summary.on { border: 1.5px solid var(--sage); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-soft); }
 .consent input { margin-top: 5px; accent-color: var(--sage); }
 .done { border: 1.5px solid var(--sage); border-radius: 12px; padding: 16px 18px; font-family: var(--f-display); font-size: 15px; background: color-mix(in srgb, var(--sage) 12%, transparent); }
-@media (max-width: 860px) { .contact .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { form.card { grid-template-columns: 1fr; } .contact-info { grid-template-columns: 1fr; gap: 14px; } }
 @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } form.card { padding: 22px; } }
 
 footer { border-top: 1px solid color-mix(in srgb, var(--band-ink) 15%, transparent); }
@@ -375,45 +393,57 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 
   <section class="band section contact" id="contatti">
     <div class="wrap">
-      <div class="contact-info">
+      <div class="contact-head">
         <span class="eyebrow">Contatti</span>
         <h2 class="h2">Iniziamo da una conversazione</h2>
-        <p class="lede">Raccontami in poche righe dove sei e dove vorresti arrivare. Ti propongo un orario per la sessione conoscitiva gratuita.</p>
-        <dl>
-          <div><dt>Email</dt><dd>aurecaro92@gmail.com</dd></div>
-          <div><dt>Telefono</dt><dd>+39 328 814 9642</dd></div>
-          <div><dt>Studio</dt><dd>Via Esempio 12, Palermo</dd></div>
-        </dl>
+        <p class="lede">Scegli un orario per la sessione conoscitiva gratuita di 30 minuti e raccontami in poche righe dove vorresti arrivare.</p>
       </div>
+      <dl class="contact-info">
+        <div><dt>Email</dt><dd>aurecaro92@gmail.com</dd></div>
+        <div><dt>Telefono</dt><dd>+39 328 814 9642</dd></div>
+        <div><dt>Studio</dt><dd>Via Esempio 12, Palermo</dd></div>
+      </dl>
 
       <form class="card" id="contact-form" novalidate>
-        <div class="row2">
-          <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" name="name" autocomplete="name" placeholder="Es. Giulia Rossi" required><span class="err" id="e-name"></span></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="nome@esempio.it" required><span class="err" id="e-email"></span></div>
-        </div>
-        <fieldset>
-          <legend>Mi interessa</legend>
-          <div class="chips">
-            <input type="radio" name="topic" id="t-life" value="Life coaching" checked><label for="t-life">Life coaching</label>
-            <input type="radio" name="topic" id="t-biz" value="Business coaching"><label for="t-biz">Business coaching</label>
-            <input type="radio" name="topic" id="t-team" value="Percorso aziendale"><label for="t-team">Percorso per la mia azienda</label>
-            <input type="radio" name="topic" id="t-unsure" value="Non lo so ancora"><label for="t-unsure">Non lo so ancora</label>
+        <div class="form-col">
+          <h3>I tuoi dati</h3>
+          <div class="row2">
+            <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" name="name" autocomplete="name" maxlength="80" placeholder="Es. Giulia Rossi" required><span class="err" id="e-name"></span></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="nome@esempio.it" required><span class="err" id="e-email"></span></div>
           </div>
-        </fieldset>
-        <div class="field">
-          <label for="f-when">Preferenza per la sessione conoscitiva</label>
-          <select id="f-when" name="when">
-            <option>Mattina (9–12)</option>
-            <option>Pausa pranzo (12–14)</option>
-            <option>Pomeriggio (14–18)</option>
-            <option>Sera (18–20)</option>
-          </select>
+          <div class="field"><label for="f-phone">Telefono</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Es. 333 123 4567" required><span class="err" id="e-phone"></span></div>
+          <fieldset>
+            <legend>Mi interessa</legend>
+            <div class="chips">
+              <input type="radio" name="topic" id="t-life" value="Life coaching" checked><label for="t-life">Life coaching</label>
+              <input type="radio" name="topic" id="t-biz" value="Business coaching"><label for="t-biz">Business coaching</label>
+              <input type="radio" name="topic" id="t-company" value="Percorso per la mia azienda"><label for="t-company">Percorso per la mia azienda</label>
+              <input type="radio" name="topic" id="t-team" value="Percorso per il mio team"><label for="t-team">Percorso per il mio team</label>
+              <input type="radio" name="topic" id="t-unsure" value="Non lo so ancora"><label for="t-unsure">Non lo so ancora</label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="f-msg">Il tuo obiettivo, in poche righe</label><textarea id="f-msg" name="message" maxlength="2000" placeholder="Es. Vorrei capire se lasciare il mio lavoro per avviare un'attività in proprio." required></textarea><span class="err" id="e-msg"></span></div>
+          <div class="hp" aria-hidden="true"><label for="f-website">Non compilare questo campo</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
-        <div class="field"><label for="f-msg">Il tuo obiettivo, in poche righe</label><textarea id="f-msg" name="message" placeholder="Es. Vorrei capire se lasciare il mio lavoro per avviare un'attività in proprio." required></textarea><span class="err" id="e-msg"></span></div>
-        <label class="consent"><input type="checkbox" id="f-consent" required><span>Acconsento al trattamento dei dati personali per essere ricontattato/a, secondo l'informativa privacy.</span></label>
-        <span class="err" id="e-consent" style="font-family:var(--f-display);font-size:13px;color:#C2410C"></span>
-        <div><button class="btn gold" type="submit">Invia la richiesta</button></div>
-        <div class="done" id="done" hidden role="status"></div>
+
+        <div class="form-col">
+          <h3>Prenota la sessione conoscitiva</h3>
+          <p class="hint">Call gratuita di 30 minuti. Lunedì, martedì e mercoledì dalle 19 alle 20; giovedì e venerdì dalle 15 alle 19 (ora italiana).</p>
+          <fieldset><legend>Giorno</legend><div class="pick days" id="days"></div></fieldset>
+          <fieldset><legend>Orario</legend><div class="pick times" id="times"></div></fieldset>
+          <p class="slot-summary" id="slot-summary" aria-live="polite"></p>
+          <span class="err" id="e-slot"></span>
+        </div>
+
+        <div class="form-foot">
+          <div>
+            <label class="consent"><input type="checkbox" id="f-consent" required><span>Acconsento al trattamento dei dati personali per essere ricontattato/a, secondo l'informativa privacy.</span></label>
+            <span class="err" id="e-consent"></span>
+          </div>
+          <button class="btn gold" type="submit">Prenota la sessione</button>
+        </div>
+        <span class="err full" id="e-form" role="alert"></span>
+        <div class="done full" id="done" hidden role="status"></div>
       </form>
     </div>
     <footer>
@@ -489,19 +519,90 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     dv.textContent = "+" + (a - b).toFixed(1).replace(".", ","); d.appendChild(dv);
   });
 
+  // Prenotazione: slot da 30 minuti (0 = domenica)
+  const $ = id => document.getElementById(id);
+  const EVENING = ["19:00", "19:30"], AFTERNOON = ["15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30"];
+  const SLOTS = { 1: EVENING, 2: EVENING, 3: EVENING, 4: AFTERNOON, 5: AFTERNOON };
+  const LEAD_HOURS = 12, SHOW_DAYS = 10;
+  const fmtDay = new Intl.DateTimeFormat("it-IT", { weekday: "short" });
+  const fmtDate = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short" });
+  const fmtLong = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long" });
+  const days = [];
+  for (const d = new Date(); days.length < SHOW_DAYS; d.setDate(d.getDate() + 1)) {
+    const base = SLOTS[d.getDay()];
+    if (!base) continue;
+    const times = base.filter(t => { const [h, m] = t.split(":"); const at = new Date(d); at.setHours(+h, +m, 0, 0); return at - Date.now() > LEAD_HOURS * 36e5; });
+    if (times.length) days.push({ date: new Date(d), times });
+  }
+  const daysBox = $("days"), timesBox = $("times"), summary = $("slot-summary");
+  let chosenDay = null, chosenTime = null;
+  const endOf = t => { const [h, m] = t.split(":").map(Number), e = h * 60 + m + 30; return `${Math.floor(e / 60)}:${String(e % 60).padStart(2, "0")}`; };
+  const updateSummary = () => {
+    summary.classList.toggle("on", !!chosenTime);
+    summary.textContent = chosenTime ? `Hai scelto ${fmtLong.format(chosenDay.date)}, dalle ${chosenTime} alle ${endOf(chosenTime)}.` : `Scegli un orario per ${fmtLong.format(chosenDay.date)}.`;
+  };
+  const renderTimes = i => {
+    chosenDay = days[i]; chosenTime = null;
+    timesBox.innerHTML = chosenDay.times.map((t, j) => `<input type="radio" name="slot" id="s-${j}" value="${t}"><label for="s-${j}">${t}</label>`).join("");
+    updateSummary();
+  };
+  daysBox.innerHTML = days.map((x, i) => `<input type="radio" name="day" id="d-${i}" value="${i}"${i ? "" : " checked"}><label for="d-${i}"><small>${fmtDay.format(x.date).replace(".", "")}</small>${fmtDate.format(x.date)}</label>`).join("");
+  daysBox.addEventListener("change", e => renderTimes(+e.target.value));
+  timesBox.addEventListener("change", e => { chosenTime = e.target.value; set("slot", ""); updateSummary(); });
+
+  // Filtri anti-spam per email e telefono
+  const DISPOSABLE = ["mailinator.com", "yopmail.com", "yopmail.fr", "guerrillamail.com", "guerrillamail.info", "sharklasers.com", "10minutemail.com", "temp-mail.org", "tempmail.com", "tempmail.net", "tempail.com", "trashmail.com", "getnada.com", "dispostable.com", "maildrop.cc", "fakeinbox.com", "throwawaymail.com", "mintemail.com", "mohmal.com", "emailondeck.com", "spamgourmet.com", "mytemp.email", "tempr.email", "discard.email", "burnermail.io", "mailnesia.com", "moakt.com", "jetable.org"];
+  const TYPOS = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmail.it": "gmail.com", "hotmial.com": "hotmail.com", "hotmail.con": "hotmail.com", "hotmai.it": "hotmail.it", "libero.con": "libero.it", "libreo.it": "libero.it", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com", "outlok.com": "outlook.com", "outlook.con": "outlook.com", "icloud.con": "icloud.com", "virgilio.con": "virgilio.it", "tiscali.con": "tiscali.it" };
+  const FAKE = "Questo dato non sembra reale. Controllalo e riprova.";
+  const emailError = v => {
+    if (!v) return "Inserisci la tua email.";
+    const m = /^([A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,62}[A-Za-z0-9])?)@((?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24})$/.exec(v);
+    if (v.length > 254 || !m || m[1].includes("..")) return "Controlla l'indirizzo email: sembra incompleto o contiene caratteri non validi.";
+    const dom = m[2].toLowerCase();
+    if (TYPOS[dom]) return `Forse intendevi ${m[1]}@${TYPOS[dom]}?`;
+    if (DISPOSABLE.some(x => dom === x || dom.endsWith("." + x))) return "Gli indirizzi email temporanei non sono accettati. Usa la tua email personale o di lavoro.";
+    if (/(.)\1{5,}/.test(m[1])) return FAKE;
+    return "";
+  };
+  const SEQ = "01234567890123", REV = "98765432109876";
+  const spammy = n => /(\d)\1{5,}/.test(n) || [...Array(6).keys()].some(i => n.includes(SEQ.substr(i, 9)) || n.includes(REV.substr(i, 9)));
+  const phoneError = v => {
+    if (!v) return "Inserisci un numero di telefono per poterti richiamare.";
+    if (!/^\+?[\d\s().\/-]+$/.test(v)) return "Usa solo cifre, spazi e, se serve, il prefisso internazionale con +.";
+    let n = v.replace(/\D/g, "");
+    const intl = v.startsWith("+") || n.startsWith("00");
+    if (n.startsWith("00")) n = n.slice(2);
+    if (intl && !n.startsWith("39")) return n.length < 8 || n.length > 15 ? "Il numero internazionale deve avere tra 8 e 15 cifre." : spammy(n) ? FAKE : "";
+    if (intl) n = n.slice(2);
+    if (!/^3\d{8,9}$/.test(n) && !/^0\d{5,10}$/.test(n)) return "Inserisci un cellulare (es. 333 123 4567) o un fisso con prefisso (es. 091 123 4567).";
+    return spammy(n) ? FAKE : "";
+  };
+
   // Modulo di contatto
-  const f = document.getElementById("contact-form"), done = document.getElementById("done");
-  const set = (id, msg) => { const e = document.getElementById("e-" + id); e.textContent = msg; const fld = e.closest(".field"); if (fld) fld.classList.toggle("bad", !!msg); return !msg; };
+  const f = $("contact-form"), done = $("done"), loadedAt = Date.now();
+  function set(id, msg) { const e = $("e-" + id); e.textContent = msg; const fld = e.closest(".field"); if (fld) fld.classList.toggle("bad", !!msg); return !msg; }
+  $("f-email").addEventListener("blur", e => { if (e.target.value.trim()) set("email", emailError(e.target.value.trim())); });
+  $("f-phone").addEventListener("blur", e => { if (e.target.value.trim()) set("phone", phoneError(e.target.value.trim())); });
+  renderTimes(0);
+
   f.addEventListener("submit", ev => {
     ev.preventDefault();
-    const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
-    let ok = set("name", name.length < 2 ? "Inserisci nome e cognome." : "");
-    ok = set("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "" : "Controlla l'indirizzo email: sembra incompleto.") && ok;
-    ok = set("msg", msg.length < 10 ? "Scrivi almeno una frase sul tuo obiettivo." : "") && ok;
-    ok = set("consent", document.getElementById("f-consent").checked ? "" : "Serve il consenso per poterti ricontattare.") && ok;
-    if (!ok) { done.hidden = true; return; }
+    done.hidden = true; set("form", "");
+    const name = $("f-name").value.trim(), email = $("f-email").value.trim(), phone = $("f-phone").value.trim(), msg = $("f-msg").value.trim();
+    if ($("f-website").value) { done.textContent = "Grazie, richiesta ricevuta."; done.hidden = false; return; }
+    if (Date.now() - loadedAt < 4000) { set("form", "Hai compilato il modulo molto in fretta. Attendi qualche secondo e invia di nuovo."); return; }
+    let last = 0; try { last = +localStorage.getItem("cc-last-submit") || 0; } catch (e) {}
+    if (Date.now() - last < 60000) { set("form", "Hai appena inviato una richiesta. Attendi un minuto prima di inviarne un'altra."); return; }
+    let ok = set("name", name.length < 2 || !/\p{L}/u.test(name) ? "Inserisci nome e cognome." : "");
+    ok = set("email", emailError(email)) && ok;
+    ok = set("phone", phoneError(phone)) && ok;
+    ok = set("msg", msg.length < 10 ? "Scrivi almeno una frase sul tuo obiettivo." : (msg.match(/https?:\/\/|www\./gi) || []).length > 1 ? "Puoi inserire al massimo un link nel messaggio." : "") && ok;
+    ok = set("slot", chosenTime ? "" : "Scegli un giorno e un orario per la sessione conoscitiva.") && ok;
+    ok = set("consent", $("f-consent").checked ? "" : "Serve il consenso per poterti ricontattare.") && ok;
+    if (!ok) return;
+    try { localStorage.setItem("cc-last-submit", String(Date.now())); } catch (e) {}
     const topic = f.querySelector('input[name="topic"]:checked').value;
-    done.textContent = `Grazie ${name.split(" ")[0]}! Richiesta pronta: ${topic}, fascia ${f.when.value.toLowerCase()}. In questa anteprima il modulo non invia dati: sul sito pubblicato andrà collegato al tuo servizio email.`;
+    done.textContent = `Grazie ${name.split(" ")[0]}! Hai prenotato la sessione conoscitiva (${topic.toLowerCase()}) per ${fmtLong.format(chosenDay.date)} alle ${chosenTime}. Riceverai una conferma via email. In questa anteprima la prenotazione non viene ancora inviata: sul sito pubblicato andrà collegata a un calendario e al tuo servizio email.`;
     done.hidden = false;
   });
 })();

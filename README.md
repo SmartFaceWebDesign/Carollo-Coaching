@@ -8,6 +8,6 @@ Il sito è un singolo file `index.html`, senza dipendenze da installare: si può
 
 ## Da completare
 
-- Il modulo di contatto controlla i campi ma non invia ancora dati: va collegato a un servizio come Formspree o Netlify Forms.
+- Il modulo di contatto controlla i campi (con filtri anti-spam su email e telefono) e mostra gli slot prenotabili, ma non invia ancora dati: va collegato a un servizio come Formspree o Netlify Forms e a un calendario (es. Cal.com o Google Calendar) per bloccare gli orari già presi.
 - Numeri, grafico e testimonianze sono di esempio e vanno sostituiti con dati reali.
 - Indirizzo dello studio e P.IVA nel piè di pagina sono segnaposto.
