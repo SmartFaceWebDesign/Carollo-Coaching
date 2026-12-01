@@ -4,7 +4,7 @@ Sito one-page per Aurelio Carollo, life e business coach a Palermo e online.
 
 Sezioni: Ruota della vita interattiva, risultati, storie di successo, percorso in sei fasi, FAQ e modulo di contatto.
 
-Il sito è un singolo file `index.html`, senza dipendenze da installare: si può pubblicare così com'è su GitHub Pages, Netlify o qualsiasi hosting statico. Il tema chiaro/scuro segue l'impostazione del dispositivo.
+Il sito è un singolo file `index.html`, senza dipendenze da installare: si può pubblicare così com'è su GitHub Pages, Netlify o qualsiasi hosting statico. Il tema è sempre scuro, su qualsiasi dispositivo.
 
 ## Da completare
 

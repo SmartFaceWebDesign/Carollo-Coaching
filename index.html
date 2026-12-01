@@ -5,41 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Aurelio Carollo, life e business coach a Palermo e online: percorsi da 3 a 6 mesi con risultati misurati.">
 <title>Aurelio Carollo Coaching</title>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F1F3F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12142A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12142A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Tema: segue solo la modalità chiaro/scuro del dispositivo (prefers-color-scheme), su macOS, Windows, iOS, Android e Linux */
+/* Tema: sempre scuro, su qualsiasi dispositivo e impostazione di sistema */
 /* Layout: colonna editoriale a 1120px; hero diviso testo / Ruota della vita interattiva; sezioni a fasce alterne */
-:root {
-  --paper: #F1F3F6;
-  --surface: #FFFFFF;
-  --ink: #1A1E3A;
-  --ink-soft: #4A5070;
-  --line: #D5D9E3;
-  --accent: #E0A82E;
-  --accent-ink: #1A1E3A;
-  --sage: #4F8A76;
-  --band: #1A1E3A;
-  --band-ink: #EEF0F7;
-  --band-soft: #A9AFCB;
-  --focus: #3B5BDB;
-  --danger: #B93A0B;
+:root, :root[data-theme] {
+  --paper: #12142A;
+  --surface: #1B1E39;
+  --ink: #ECEEF8;
+  --ink-soft: #A6ABC8;
+  --line: #2E3358;
+  --accent: #F0BA45;
+  --accent-ink: #12142A;
+  --sage: #6FB39B;
+  --band: #0B0D1E;
+  --band-ink: #ECEEF8;
+  --band-soft: #9298BA;
+  --focus: #8EA6FF;
+  --danger: #FF8E66;
   --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --r: 14px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root, :root[data-theme] {
-    --paper: #12142A; --surface: #1B1E39; --ink: #ECEEF8; --ink-soft: #A6ABC8; --line: #2E3358;
-    --accent: #F0BA45; --accent-ink: #12142A; --sage: #6FB39B; --band: #0B0D1E; --band-ink: #ECEEF8; --band-soft: #9298BA; --focus: #8EA6FF; --danger: #FF8E66;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
